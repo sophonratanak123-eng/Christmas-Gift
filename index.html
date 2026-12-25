@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Merry Christmas ❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
@@ -24,10 +24,14 @@
   }
   .hidden { opacity: 0; pointer-events: none; }
 
-  /* ===== 1. PASSCODE LOCK SCREEN ===== */
+  /* ===== 1. PASSCODE LOCK SCREEN (NEW GLASS UI) ===== */
   #lock-screen {
-    background: radial-gradient(circle at 50% 35%, #4a1430 0%, #240818 65%, #16040f 100%);
+    background:
+      radial-gradient(circle at 50% 45%, rgba(74, 20, 48, 0.12) 0%, rgba(22, 4, 15, 0.38) 100%),
+      url("bg.jpeg") center / cover no-repeat,
+      #16040f;
     z-index: 30;
+    padding: 16px;
   }
   .heart-banner {
     position: fixed; top: 18px; left: 0; right: 0;
@@ -35,60 +39,122 @@
     font-size: 18px; opacity: 0; pointer-events: none;
     transition: opacity 0.5s ease;
     filter: drop-shadow(0 0 8px rgba(255, 70, 150, 0.9));
+    z-index: 35;
   }
   .heart-banner.show { opacity: 1; }
 
+  /* Frosted Glass Card */
+  .lock-card {
+    width: 100%;
+    max-width: 310px;
+    padding: 26px 24px 24px;
+    border-radius: 26px;
+    background: rgba(112, 62, 86, 0.34);
+    border: 1.5px solid rgba(255, 220, 235, 0.38);
+    box-shadow:
+      0 18px 50px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 8vh;
+  }
+
   .bears-stage {
-    position: relative; width: 240px; height: 90px;
+    position: relative; width: 200px; height: 74px;
     display: flex; align-items: center; justify-content: center;
-    margin-bottom: 18px;
+    margin-bottom: 10px;
   }
   .bear {
-    position: absolute; font-size: 56px;
+    position: absolute; font-size: 50px;
     transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.4));
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
   }
-  .bear-left { transform: translateX(-78px); }
-  .bear-right { transform: translateX(78px); }
-  .bears-stage.hug .bear-left { transform: translateX(-16px) rotate(6deg) scale(1.12); }
-  .bears-stage.hug .bear-right { transform: translateX(16px) rotate(-6deg) scale(1.12); }
+  .bear-left { transform: translateX(-34px); }
+  .bear-right { transform: translateX(34px); }
+  .bears-stage.hug .bear-left { transform: translateX(-14px) rotate(6deg) scale(1.12); }
+  .bears-stage.hug .bear-right { transform: translateX(14px) rotate(-6deg) scale(1.12); }
   .hug-heart {
-    position: absolute; font-size: 28px; top: 14px; opacity: 0; transform: scale(0.4);
+    position: absolute; font-size: 26px; top: 8px; opacity: 0; transform: scale(0.4);
     transition: all 0.5s ease 0.35s;
     filter: drop-shadow(0 0 12px #ff4f9a);
   }
-  .bears-stage.hug .hug-heart { opacity: 1; transform: scale(1.15); }
+  .bears-stage.hug .hug-heart { opacity: 1; transform: scale(1.18); }
 
-  .lock-title { font-size: 20px; font-weight: 600; color: #f6e7ee; margin-bottom: 6px; letter-spacing: 0.3px; }
-  .lock-hint { font-size: 13px; color: #b78ca0; margin-bottom: 20px; }
-  .dots { display: flex; gap: 14px; margin-bottom: 28px; }
-  .dot {
-    width: 13px; height: 13px; border-radius: 50%;
-    border: 1.8px solid rgba(255, 255, 255, 0.55);
-    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  .lock-title {
+    font-size: 21px; font-weight: 700; color: #fff;
+    margin-bottom: 4px; letter-spacing: 0.2px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
   }
-  .dot.filled { background: #ff79b0; border-color: #ff79b0; box-shadow: 0 0 12px #ff79b0; }
+  .lock-hint {
+    font-size: 13px; color: rgba(255, 232, 242, 0.82);
+    margin-bottom: 16px;
+  }
 
+  /* Heart PIN Dots */
+  .dots {
+    display: flex; gap: 14px; margin-bottom: 22px;
+  }
+  .dot {
+    width: 20px; height: 20px;
+    font-size: 20px; line-height: 20px;
+    text-align: center;
+    color: rgba(255, 195, 218, 0.42);
+    transition: transform 0.2s ease, color 0.2s ease, filter 0.2s ease;
+  }
+  .dot::before { content: "♥"; }
+  .dot.filled {
+    color: #ff8fb8;
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 8px rgba(255, 105, 165, 0.95));
+  }
+
+  /* Keypad */
   .keypad {
-    display: grid; grid-template-columns: repeat(3, 74px);
-    gap: 16px 20px;
+    display: grid; grid-template-columns: repeat(3, 62px);
+    gap: 13px 16px;
   }
   .key {
-    width: 74px; height: 74px; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #fff; font-size: 26px; font-weight: 400;
+    width: 62px; height: 62px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.2px solid rgba(255, 225, 238, 0.32);
+    color: #fff; font-size: 23px; font-weight: 500;
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: background 0.15s, transform 0.1s;
-    backdrop-filter: blur(4px);
+    cursor: pointer; transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   }
-  .key:active { background: rgba(255, 121, 176, 0.35); transform: scale(0.92); }
+  .key:active {
+    background: rgba(255, 121, 176, 0.45);
+    transform: scale(0.92);
+    box-shadow: 0 0 16px rgba(255, 121, 176, 0.5);
+  }
   .key.zero { grid-column: 2; }
-  .clear-btn {
-    margin-top: 20px; font-size: 14px; color: rgba(255, 255, 255, 0.65);
-    background: none; border: none; cursor: pointer; padding: 6px 16px;
+
+  /* Clear + Backspace Pill */
+  .clear-pill {
+    margin-top: 20px;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.2px solid rgba(255, 225, 238, 0.38);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
-  .clear-btn:active { color: #ff79b0; }
+  .clear-pill button {
+    background: none; border: none; color: #fff;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; padding: 0;
+    display: inline-flex; align-items: center;
+  }
+  .clear-pill button:active { color: #ff8fb8; }
+  .pill-divider {
+    width: 1px; height: 14px;
+    background: rgba(255, 255, 255, 0.3);
+  }
+
   .shake { animation: shake 0.35s; }
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
@@ -175,8 +241,20 @@
     box-shadow: 0 0 28px rgba(255, 85, 170, 0.58), 0 0 60px rgba(255, 50, 140, 0.28);
   }
 
-  /* Mobile responsive gallery */
+  /* Mobile responsive */
   @media (max-width: 768px) {
+    .lock-card {
+      max-width: 290px;
+      padding: 22px 18px 20px;
+      margin-top: 4vh;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .keypad {
+      grid-template-columns: repeat(3, 58px);
+      gap: 12px 14px;
+    }
+    .key { width: 58px; height: 58px; font-size: 22px; }
     .photo-card.sphere-tile {
       width: 70px; height: 54px;
       margin-left: -35px; margin-top: -27px;
@@ -188,13 +266,32 @@
       border-radius: 10px;
     }
     #action-pill {
-      bottom: 6%; font-size: 13px; padding: 8px 20px;
+      bottom: calc(6% + env(safe-area-inset-bottom, 0px));
+      font-size: 15px; padding: 8px 20px;
     }
-    .hold-label { font-size: 15px; }
+    .hold-label { font-size: 17px; }
     .hold-btn { width: 66px; height: 66px; }
     .hold-btn svg { width: 66px; height: 66px; }
-    .lock-title { font-size: 17px; }
-    .lock-hint { font-size: 12px; }
+  }
+
+  /* Short / landscape phones & very small screens: shrink to fit */
+  @media (max-height: 640px), (max-width: 420px) {
+    .lock-card {
+      margin-top: 2vh;
+      padding: 16px 16px 14px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .bears-stage { width: 170px; height: 62px; margin-bottom: 6px; }
+    .bear { font-size: 40px; }
+    .lock-title { font-size: 18px; }
+    .lock-hint { font-size: 12px; margin-bottom: 12px; }
+    .dots { gap: 12px; margin-bottom: 16px; }
+    .dot { width: 18px; height: 18px; }
+    .keypad { grid-template-columns: repeat(3, 50px); gap: 10px 12px; }
+    .key { width: 50px; height: 50px; font-size: 20px; }
+    .clear-pill { margin-top: 14px; padding: 6px 18px; }
+    .clear-pill button { font-size: 13px; }
   }
 
   #action-pill {
@@ -223,23 +320,30 @@
 <!-- 1. LOCK SCREEN -->
 <div id="lock-screen" class="screen">
   <div class="heart-banner" id="heart-banner">💗💖💕💞💓💗💖💕💞💓</div>
-  <div class="bears-stage" id="bears">
-    <div class="bear bear-left">🧸</div>
-    <div class="bear bear-right">🧸</div>
-    <div class="hug-heart">❤️</div>
+
+  <div class="lock-card">
+    <div class="bears-stage" id="bears">
+      <div class="bear bear-left">🧸</div>
+      <div class="bear bear-right">🧸</div>
+      <div class="hug-heart">❤️</div>
+    </div>
+    <div class="lock-title">Enter Password</div>
+    <div class="lock-hint">Hint: Our special day</div>
+    <div class="dots" id="dots">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="keypad">
+      <div class="key" data-n="1">1</div><div class="key" data-n="2">2</div><div class="key" data-n="3">3</div>
+      <div class="key" data-n="4">4</div><div class="key" data-n="5">5</div><div class="key" data-n="6">6</div>
+      <div class="key" data-n="7">7</div><div class="key" data-n="8">8</div><div class="key" data-n="9">9</div>
+      <div class="key zero" data-n="0">0</div>
+    </div>
+    <div class="clear-pill">
+      <button id="clear-btn" type="button">Clear</button>
+      <span class="pill-divider"></span>
+      <button id="backspace-btn" type="button" aria-label="Backspace">⌫</button>
+    </div>
   </div>
-  <div class="lock-title">Enter Password</div>
-  <div class="lock-hint">Hint: Our special day</div>
-  <div class="dots" id="dots">
-    <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
-  </div>
-  <div class="keypad">
-    <div class="key" data-n="1">1</div><div class="key" data-n="2">2</div><div class="key" data-n="3">3</div>
-    <div class="key" data-n="4">4</div><div class="key" data-n="5">5</div><div class="key" data-n="6">6</div>
-    <div class="key" data-n="7">7</div><div class="key" data-n="8">8</div><div class="key" data-n="9">9</div>
-    <div class="key zero" data-n="0">0</div>
-  </div>
-  <button class="clear-btn" id="clear-btn">Clear</button>
 </div>
 
 <!-- 2 & 3. CANVAS (Nebula Ring, Stars, Particle Script Text) -->
@@ -259,7 +363,7 @@
 <div id="gallery-screen" class="screen hidden">
   <div id="world"></div>
 </div>
-<button id="action-pill" class="hidden">Click Here Babe</button>
+<button id="action-pill" class="hidden">Click Here Again Babe</button>
 
 <script>
   // ================= CUSTOMIZE HERE =================
@@ -317,6 +421,11 @@
 
   document.getElementById("clear-btn").addEventListener("click", () => {
     pin = "";
+    updateDots();
+  });
+
+  document.getElementById("backspace-btn").addEventListener("click", () => {
+    pin = pin.slice(0, -1);
     updateDots();
   });
 
@@ -389,7 +498,7 @@
         p.x += (p.tx - p.x) * 0.085;
         p.y += (p.ty - p.y) * 0.085;
         ctx.fillStyle = p.c;
-        ctx.fillRect(p.x, p.y, 2.2, 2.2);
+        ctx.fillRect(p.x, p.y, 3.5, 3.5);
       }
     }
 
@@ -413,8 +522,8 @@
     octx.fillStyle = "#fff";
     octx.textAlign = "center";
     octx.textBaseline = "middle";
-    const size = Math.min(W / Math.max(str.length * 0.62, 5.5), 68);
-    octx.font = `400 ${size}px "Pacifico", cursive, sans-serif`;
+    const size = Math.min(W / Math.max(str.length * 0.62, 5.5), 110);
+    octx.font = `700 ${size}px "Segoe UI", Roboto, Arial, sans-serif`;
 
     // Wrap into 2 lines if long
     if (str.length > 12 && str.includes(" ")) {
@@ -584,14 +693,14 @@
 
     // Show bottom pill button
     setTimeout(() => {
-      pill.textContent = "Click me";
+      pill.textContent = "Click Here Again Babe";
       pill.classList.remove("hidden");
     }, 2400);
 
     pill.addEventListener("click", () => {
       if (stage === 0) {
         stage = 1;
-        pill.textContent = "Click again";
+        pill.textContent = "Click Here Again Babe";
       } else if (stage === 1) {
         stage = 2;
         pill.classList.add("hidden");
